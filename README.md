@@ -163,7 +163,7 @@ npm test        # 运行 Cloudflare Worker 的路由/缓存策略测试
 - 清理无路由引用的遗留组件：`src/components/main/`、`BootOverlay.tsx`、`EntryMiniGame.tsx`、`CursorParticles.tsx`、`DodgeGame.tsx`、`PlayGamePage.tsx`、`src/components/artifact/`。它们仍能编译，但 `App.tsx` 已经不再渲染，属于上一版设计的残留（对应素材已在 `_archive/`）。
 - `EntryMotionController.tsx` 目前只往 `.live2d-entry` 上写 `--entry-motion-*` 变量，而没有样式消费它们；要么删掉，要么把入口动效重新接上。
 - `/lab` 的 Lusion 实验场首次进入仍偏慢（Rapier 分包 2.2 MB，gzip 830 KB），可以换成更小的物理方案或延迟到真正点击时再加载。
-- `/lab` 四个视频已重导出为长边 ≤1280 的 H.264（约 11 MB，另有 WebP poster）；若仍需更小体积，可再评估 AV1/WebM 或外链托管。
+- `/lab` 四个视频已压到合计约 4.6 MB（竖屏 ≤720 / 横屏 ≤960，H.264 CRF26，WebP poster；概览只显示海报，交互后再拉 MP4）。若仍需更小，可再评估 AV1/WebM 或外链托管。
 
 中期计划：
 
@@ -196,7 +196,7 @@ npm test        # 运行 Cloudflare Worker 的路由/缓存策略测试
 - 首页入口背景、Live2D 运行时和模型清单只在 `/` 预加载；Cubism Core 改为入口页按需注入，内页不再下载。进入主页要用的两张背景图在入口页以 `prefetch` 预热。
 - Live2D 模型的摆放按实际网格包围盒计算，改 `layout` 前请先读 `CubismSdkLayout` 的说明。
 - `src/style.css` 已收敛到当前站点真正命中的选择器（5929 行 → 371 行），历史几代设计的规则已删除，需要时可从 git 历史找回。改动它时要留意：现在文件里的声明顺序就是级联结果本身，随意重排会改变谁生效。
-- 无路由引用的素材已移到 `_archive/`（见该目录的 README），`dist` 从 125 MB 降到 52 MB。它们仍在本地，移回 `public/` 再 build 即可恢复。
+- 无路由引用的素材已移到 `_archive/`（见该目录的 README），`dist` 从历史 125 MB 降到约 19 MB（含 Lab 视频二轮压缩）。它们仍在本地，移回 `public/` 再 build 即可恢复。
 - 路由用 `history.pushState` + `sakura:route-change` 事件，站内跳转是单页切换，不会整页刷新；新页面由 `aria-live` 区域播报，并各自设置 `document.title`。
 - 开启「减少动态效果」时，主页会退化成可正常滚动的静态五幕（而不是只剩第一屏）。
 - 当前内容文案仍有占位性质，后续会持续替换为真实内容。

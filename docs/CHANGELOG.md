@@ -9,9 +9,10 @@
 
 ### 优化：Lab 视频部署体积（A）
 
-- 将 `/lab` 四个 MP4 从约 38 MB 重导出为长边 ≤1280、CRF 24、无音轨、`+faststart` 版本，合计约 11.2 MB。
-- 为每个窗口生成 WebP poster，Lab 视频改为 `preload="none"`，概览态先显示海报、交互时再拉流。
-- 验收：`npm run build` 通过；`dist` 从约 52 MB 量级明显下降（视频块不再占绝大多数）。
+- 第一轮：将 `/lab` 四个 MP4 从约 38 MB 重导出为长边 ≤1280、CRF 24、无音轨、`+faststart` 版本，合计约 11.2 MB，并补 WebP poster。
+- 第二轮：在 `optimize/lab-video-footprint` 再压一轮——竖屏条宽 ≤720、横屏宽 ≤960、CRF 26、无音轨、`+faststart`，合计约 **4.6 MB**；同步刷新 poster。
+- Lab 概览默认只挂 poster；悬停/聚焦时才 `src` 装载 MP4（`preload="none"`），减少首屏拉流。
+- 原片可从本提交之前的 git 历史恢复；不额外复制进 `_archive`，避免仓库重复膨胀。
 
 ---
 

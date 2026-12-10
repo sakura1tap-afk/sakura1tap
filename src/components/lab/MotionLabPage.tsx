@@ -108,14 +108,27 @@ export default function MotionLabPage({ onClose }: MotionLabPageProps) {
     })
   }, [])
 
+  // Keep overview on posters only; attach the MP4 source the first time a window is used.
+  const ensureVideoSource = useCallback((id: MotionWindowId) => {
+    const video = videoRefs.current[id]
+    const item = motionWindows.find((windowItem) => windowItem.id === id)
+    if (!video || !item) return null
+    if (video.dataset.sourceArmed !== '1') {
+      video.src = item.src
+      video.dataset.sourceArmed = '1'
+      video.load()
+    }
+    return video
+  }, [])
+
   const focusWindow = useCallback((id: MotionWindowId) => {
     pauseAll(id)
     setActiveId(id)
     setProgress(0)
-    const video = videoRefs.current[id]
+    const video = ensureVideoSource(id)
     if (!video) return
     void video.play().then(() => setIsPlaying(true)).catch(() => setIsPlaying(false))
-  }, [pauseAll])
+  }, [ensureVideoSource, pauseAll])
 
   const returnToOverview = useCallback(() => {
     pauseAll()
@@ -125,7 +138,7 @@ export default function MotionLabPage({ onClose }: MotionLabPageProps) {
   }, [pauseAll])
 
   const selectWindow = (id: MotionWindowId) => {
-    const video = videoRefs.current[id]
+    const video = ensureVideoSource(id)
     if (failedVideos.has(id)) {
       setFailedVideos((current) => {
         const next = new Set(current)
@@ -151,7 +164,7 @@ export default function MotionLabPage({ onClose }: MotionLabPageProps) {
 
   const previewWindow = (id: MotionWindowId) => {
     if (activeId !== null || !window.matchMedia('(pointer: fine)').matches) return
-    const video = videoRefs.current[id]
+    const video = ensureVideoSource(id)
     if (video) void video.play().catch(() => undefined)
   }
 
@@ -350,7 +363,6 @@ export default function MotionLabPage({ onClose }: MotionLabPageProps) {
                   poster={item.poster}
                   preload="none"
                   ref={(video) => { videoRefs.current[item.id] = video }}
-                  src={item.src}
                 />
                 {unavailable && (
                   <span className="motion-window-unavailable" role="status">
