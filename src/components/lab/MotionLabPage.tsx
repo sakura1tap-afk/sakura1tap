@@ -22,6 +22,7 @@ type MotionWindow = {
   depth: number
   id: MotionWindowId
   label: string
+  poster: string
   rotate: string
   src: string
   title: string
@@ -35,6 +36,7 @@ const motionWindows: MotionWindow[] = [
     depth: 0.46,
     id: 0,
     label: 'MOTION 01',
+    poster: '/art/videos/posters/272021_medium.webp',
     rotate: '-4deg',
     src: '/art/videos/272021_medium.mp4',
     title: '流光',
@@ -46,6 +48,7 @@ const motionWindows: MotionWindow[] = [
     depth: 0.82,
     id: 1,
     label: 'MOTION 02',
+    poster: '/art/videos/posters/285205_medium.webp',
     rotate: '3.4deg',
     src: '/art/videos/285205_medium.mp4',
     title: '折射',
@@ -57,6 +60,7 @@ const motionWindows: MotionWindow[] = [
     depth: 0.64,
     id: 2,
     label: 'MOTION 03',
+    poster: '/art/videos/posters/285224_medium.webp',
     rotate: '3deg',
     src: '/art/videos/285224_medium.mp4',
     title: '回声',
@@ -68,6 +72,7 @@ const motionWindows: MotionWindow[] = [
     depth: 1,
     id: 3,
     label: 'MOTION 04',
+    poster: '/art/videos/posters/285240_medium.webp',
     rotate: '-3.2deg',
     src: '/art/videos/285240_medium.mp4',
     title: '余像',
@@ -342,7 +347,8 @@ export default function MotionLabPage({ onClose }: MotionLabPageProps) {
                     setProgress(event.currentTarget.currentTime / event.currentTarget.duration)
                   }}
                   playsInline
-                  preload="metadata"
+                  poster={item.poster}
+                  preload="none"
                   ref={(video) => { videoRefs.current[item.id] = video }}
                   src={item.src}
                 />

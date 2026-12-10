@@ -163,7 +163,7 @@ npm test        # 运行 Cloudflare Worker 的路由/缓存策略测试
 - 清理无路由引用的遗留组件：`src/components/main/`、`BootOverlay.tsx`、`EntryMiniGame.tsx`、`CursorParticles.tsx`、`DodgeGame.tsx`、`PlayGamePage.tsx`、`src/components/artifact/`。它们仍能编译，但 `App.tsx` 已经不再渲染，属于上一版设计的残留（对应素材已在 `_archive/`）。
 - `EntryMotionController.tsx` 目前只往 `.live2d-entry` 上写 `--entry-motion-*` 变量，而没有样式消费它们；要么删掉，要么把入口动效重新接上。
 - `/lab` 的 Lusion 实验场首次进入仍偏慢（Rapier 分包 2.2 MB，gzip 830 KB），可以换成更小的物理方案或延迟到真正点击时再加载。
-- `/lab` 的四个视频合计 38 MB，是 `dist` 里最大的一块；若拿到压缩工具，值得重新导出一版。
+- `/lab` 四个视频已重导出为长边 ≤1280 的 H.264（约 11 MB，另有 WebP poster）；若仍需更小体积，可再评估 AV1/WebM 或外链托管。
 
 中期计划：
 
